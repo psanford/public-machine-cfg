@@ -52,6 +52,7 @@ if [ -n "${AWSESH_PROFILE}" ] ; then
   export PS1="${BASE_PS1} "'($(awsesh_profile_prompt))\$ '
 fi;
 
+
 function awsso_profile_prompt() {
   if [ $AWSSO_SESSION_EXPIRATION -gt $(date +%s) ]; then
     echo -n "$AWSSO_PROFILE"
@@ -67,6 +68,19 @@ fi;
 if [ -n "${AWSSO_PROFILE}" ] ; then
   echo -e "$(tput setab 1)In awsesh env ${AWSSO_PROFILE}$(tput sgr0)"
   export PS1="${BASE_PS1} "'($(awsso_profile_prompt))\$ '
+fi;
+
+function aws_roles_anywhere_profile_prompt() {
+  if [ $AWS_SESSION_EXPIRATION -gt $(date +%s) ]; then
+    echo -n "$AWS_ROLES_ANYWHERE_PROFILE"
+  else
+    echo -n "EXPIRED"
+  fi
+}
+
+if [ -n "${AWS_ROLES_ANYWHERE_PROFILE}" ] ; then
+  echo -e "$(tput setab 1)In aws roles anywhere env ${AWS_ROLES_ANYWHERE_PROFILE}$(tput sgr0)"
+  export PS1="${BASE_PS1} "'($(aws_roles_anywhere_profile_prompt))\$ '
 fi;
 
 if [ -n "${CLOUDFLARE_ACCT_NAME}" ] ; then
